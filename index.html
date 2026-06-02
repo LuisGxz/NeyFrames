@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ney Frames — Capturando momentos. Contando historias.</title>
+    <meta name="description" content="Ney Frames — Fotografía y video profesional en Ecuador. Bodas, gastronomía, marcas y personas a través del lente.">
+    <meta property="og:title" content="Ney Frames — Fotografía & Video">
+    <meta property="og:description" content="Capturando momentos. Contando historias. Bodas, gastronomía, marcas y personas a través del lente.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --cream: #f0ebe4;
+            --cream-dark: #e5ded5;
+            --charcoal: #1a1a1a;
+            --charcoal-light: #2a2a2a;
+            --text: #333333;
+            --text-light: #666666;
+            --text-muted: #999999;
+            --gold: #c9a96e;
+            --gold-light: #d4b97e;
+            --gold-dark: #b8944f;
+            --white: #ffffff;
+            --serif: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--sans);
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection { background: var(--gold); color: var(--white); }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+        .nav.scrolled {
+            background: rgba(240, 235, 228, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 14px 40px;
+            box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+        }
+        .nav-logo {
+            font-family: var(--serif);
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+            transition: color 0.4s ease;
+        }
+        .nav.scrolled .nav-logo { color: var(--charcoal); }
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: rgba(255,255,255,0.85);
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        .nav.scrolled .nav-links a { color: var(--text-light); }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 4px;
+        }
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+        .nav.scrolled .nav-toggle span { background: var(--charcoal); }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-bg img {
+            width: 100%;
+            height: 120%;
+            object-fit: cover;
+            filter: brightness(0.35);
+            will-change: transform;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(26,26,26,0.3) 0%,
+                rgba(26,26,26,0.1) 40%,
+                rgba(26,26,26,0.5) 100%
+            );
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            max-width: 800px;
+            padding: 0 24px;
+        }
+        .hero-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 24px;
+            position: relative;
+        }
+        .hero-badge::before, .hero-badge::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background: var(--gold);
+            vertical-align: middle;
+            margin: 0 16px;
+        }
+        .hero-title {
+            font-family: var(--serif);
+            font-size: clamp(2.8rem, 6vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+        .hero-title em {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--gold-light);
+        }
+        .hero-subtitle {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.75);
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+        }
+        .hero-cta:hover {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+        .hero-scroll {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .hero-scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(180deg, var(--gold), transparent);
+            animation: scrollPulse 2s ease infinite;
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.4; transform: scaleY(0.6); }
+        }
+
+        /* SECTIONS COMMON */
+        section { padding: 120px 40px; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            line-height: 1.2;
+            color: var(--charcoal);
+            margin-bottom: 24px;
+            letter-spacing: -0.5px;
+        }
+        .section-divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin-bottom: 40px;
+        }
+
+        /* IG PROFILE CARD */
+        .ig-section {
+            padding: 100px 40px;
+            background: var(--white);
+        }
+        .ig-card {
+            max-width: 480px;
+            margin: 0 auto;
+            background: var(--charcoal);
+            border-radius: 24px;
+            padding: 40px 32px 32px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        .ig-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        }
+        .ig-card-header {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 20px;
+        }
+        .ig-avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .ig-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888, #f09433);
+            animation: igRing 3s linear infinite;
+        }
+        @keyframes igRing { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .ig-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            position: relative;
+            z-index: 1;
+            border: 3px solid var(--charcoal);
+        }
+        .ig-avatar-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            border: 3px solid var(--charcoal);
+            overflow: hidden;
+        }
+        .ig-avatar-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: none;
+            border-radius: 0;
+        }
+        .ig-stats {
+            display: flex;
+            gap: 20px;
+        }
+        .ig-stat {
+            text-align: center;
+        }
+        .ig-stat-num {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: block;
+        }
+        .ig-stat-label {
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.5);
+        }
+        .ig-name {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ig-verified {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3897f0, #5b51d8);
+            flex-shrink: 0;
+        }
+        .ig-verified svg { width: 10px; height: 10px; }
+        .ig-category {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 12px;
+        }
+        .ig-bio {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 20px;
+        }
+        .ig-handle {
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .ig-handle:hover { text-decoration: underline; }
+        .ig-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 20px;
+            margin-bottom: 24px;
+        }
+        .ig-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: opacity 0.2s;
+        }
+        .ig-btn:hover { opacity: 0.85; }
+        .ig-btn-primary { background: var(--gold); color: var(--charcoal); }
+        .ig-btn-secondary { background: #363636; color: var(--white); }
+        .ig-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .ig-mini-grid img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            transition: opacity 0.2s;
+        }
+        .ig-mini-grid img:hover { opacity: 0.8; }
+
+        /* ABOUT */
+        .about-section { background: var(--cream); }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+        .about-text p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 32px;
+        }
+        .about-tag {
+            padding: 8px 20px;
+            border: 1px solid var(--gold);
+            color: var(--gold-dark);
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+
+        /* SERVICES */
+        .services-section {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+        .services-section .section-title { color: var(--white); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 60px;
+        }
+        .service-card {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            group: true;
+        }
+        .service-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+        }
+        .service-card:hover img {
+            transform: scale(1.08);
+            filter: brightness(0.4);
+        }
+        .service-card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 30%, rgba(26,26,26,0.85) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 28px;
+            transition: background 0.4s ease;
+        }
+        .service-card:hover .service-card-overlay {
+            background: rgba(26,26,26,0.6);
+        }
+        .service-card-number {
+            font-family: var(--serif);
+            font-size: 3.5rem;
+            font-weight: 300;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        .service-card:hover .service-card-number {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .service-card-title {
+            font-family: var(--serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .service-card-desc {
+            font-size: 0.82rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+        .service-card:hover .service-card-desc {
+            max-height: 100px;
+            opacity: 1;
+        }
+
+        /* PORTFOLIO */
+        .portfolio-section { background: var(--white); }
+        .portfolio-filters {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 10px 24px;
+            border: 1px solid var(--cream-dark);
+            background: transparent;
+            color: var(--text-light);
+            font-family: var(--sans);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--charcoal);
+            color: var(--white);
+            border-color: var(--charcoal);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+        }
+        .portfolio-item.tall { grid-row: span 2; aspect-ratio: auto; }
+        .portfolio-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .portfolio-item:hover img { transform: scale(1.06); }
+        .portfolio-item {
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .portfolio-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(26,26,26,0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s ease;
+        }
+        .portfolio-item:hover .portfolio-item-overlay {
+            background: rgba(26,26,26,0.3);
+        }
+        .portfolio-item-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+        }
+        .portfolio-item:hover .portfolio-item-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* VIDEO SECTION */
+        .video-section {
+            background: var(--charcoal);
+            padding: 100px 40px;
+            text-align: center;
+            color: var(--white);
+        }
+        .video-section .section-title { color: var(--white); }
+        .video-container {
+            max-width: 900px;
+            margin: 48px auto 0;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+        .video-container video {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* STATS */
+        .stats-section {
+            background: var(--cream);
+            padding: 80px 40px;
+        }
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+        .stat-item { padding: 20px; }
+        .stat-number {
+            font-family: var(--serif);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        .stat-number .stat-suffix {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+        .stat-desc {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: var(--white);
+            padding: 120px 40px;
+            text-align: center;
+        }
+        .cta-title {
+            font-family: var(--serif);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 300;
+            color: var(--charcoal);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .cta-title em {
+            font-style: italic;
+            color: var(--gold-dark);
+        }
+        .cta-text {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn-primary {
+            padding: 16px 44px;
+            background: var(--charcoal);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary:hover { background: var(--gold-dark); }
+        .btn-secondary {
+            padding: 16px 44px;
+            border: 1px solid var(--charcoal);
+            color: var(--charcoal);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover {
+            background: var(--charcoal);
+            color: var(--white);
+        }
+
+        /* FOOTER */
+        .footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.5);
+            padding: 60px 40px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .footer-logo {
+            font-family: var(--serif);
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 0.82rem;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-copy {
+            font-size: 0.75rem;
+            width: 100%;
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+        }
+
+        /* ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            will-change: opacity, transform;
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-24px);
+            will-change: opacity, transform;
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(24px);
+            will-change: opacity, transform;
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            will-change: opacity, transform;
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .stagger > * {
+            opacity: 0;
+            transform: translateY(16px);
+            will-change: opacity, transform;
+            transition: opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .stagger.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* PARALLAX */
+        .parallax-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .parallax-bg {
+            position: absolute;
+            inset: -20%;
+            z-index: 0;
+        }
+        .parallax-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.95);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            cursor: default;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 32px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s;
+        }
+        .lightbox-close:hover { color: var(--gold); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+            .portfolio-item.tall { grid-row: span 1; aspect-ratio: 1; }
+            .portfolio-item.wide { grid-column: span 1; aspect-ratio: 1; }
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 20px; }
+            .nav { padding: 16px 20px; }
+            .nav.scrolled { padding: 12px 20px; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(240, 235, 228, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links a { color: var(--text) !important; font-size: 0.9rem; }
+            .nav-toggle { display: flex; }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-image { order: -1; }
+            .about-image img { height: 350px; }
+
+            .services-grid { grid-template-columns: 1fr; }
+            .service-card { aspect-ratio: 4/3; }
+            .service-card-number { opacity: 1; transform: translateY(0); }
+            .service-card-desc { max-height: 100px; opacity: 1; }
+
+            .portfolio-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+            .ig-card { margin: 0 auto; }
+            .ig-card-header { flex-direction: column; text-align: center; }
+            .ig-stats { justify-content: center; }
+
+            .footer-content { flex-direction: column; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2.2rem; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal-left, .reveal-right, .reveal-scale {
+                transition: none !important; opacity: 1 !important; transform: none !important;
+            }
+            .stagger > * {
+                transition: none !important; opacity: 1 !important; transform: none !important;
+            }
+            .hero-scroll-line { animation: none; }
+            .ig-avatar::before { animation: none; }
+            .hero-bg img { will-change: auto; }
+            .service-card img { transition: none; }
+            .portfolio-item img { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="nav" id="nav">
+        <a href="#" class="nav-logo">Ney Frames</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-bg">
+            <img src="assets/neyframes_/neyframes__1774923667_3864660182198789415_75646644077.jpg" alt="Ney Frames - Fotografía profesional">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge reveal">Artes Visuales</div>
+            <h1 class="hero-title reveal">Capturando momentos.<br><em>Contando historias.</em></h1>
+            <p class="hero-subtitle reveal">Bodas, gastronomía, marcas y personas a través del lente. Ecuador.</p>
+            <a href="#portfolio" class="hero-cta reveal">Ver Portfolio <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="hero-scroll">
+            <div class="hero-scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM CARD -->
+    <section class="ig-section">
+        <div class="section-container" style="text-align:center;">
+            <div class="reveal">
+                <div class="ig-card">
+                    <div class="ig-card-header">
+                        <div class="ig-avatar">
+                            <div class="ig-avatar-placeholder">
+                                <img src="assets/neyframes_/neyframes__1758323114_3725406757364623128_75646644077.jpg" alt="Ney Frames logo" style="object-fit:cover; border-radius:50%;">
+                            </div>
+                        </div>
+                        <div class="ig-stats stagger visible">
+                            <div class="ig-stat">
+                                <span class="ig-stat-num" data-count="12">12</span>
+                                <span class="ig-stat-label">publicaciones</span>
+                            </div>
+                            <div class="ig-stat">
+                                <span class="ig-stat-num" data-count="258">258</span>
+                                <span class="ig-stat-label">seguidores</span>
+                            </div>
+                            <div class="ig-stat">
+                                <span class="ig-stat-num" data-count="289">289</span>
+                                <span class="ig-stat-label">seguidos</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:left;">
+                        <div class="ig-name">
+                            Ney Frames
+                            <span class="ig-verified"><svg viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></span>
+                        </div>
+                        <div class="ig-category">Artes visuales</div>
+                        <div class="ig-bio">
+                            Capturando momentos. Contando historias.<br>
+                            🎬 Bodas, gastronomía, marcas y personas a través del lente.<br>
+                            📍 Ecuador
+                        </div>
+                        <a href="https://www.instagram.com/neyframes_/" target="_blank" class="ig-handle">@neyframes_</a>
+                        <div class="ig-actions">
+                            <a href="#contacto" class="ig-btn ig-btn-primary">Contactar</a>
+                            <a href="#servicios" class="ig-btn ig-btn-secondary">Servicios</a>
+                        </div>
+                    </div>
+                    <div class="ig-mini-grid">
+                        <img src="assets/neyframes_/neyframes__1774923667_3864660116750890315_75646644077.jpg" alt="Post 1" loading="lazy">
+                        <img src="assets/neyframes_/neyframes__1758135957_3723836770296596652_75646644077.jpg" alt="Post 2" loading="lazy">
+                        <img src="assets/neyframes_/neyframes__1775602673_3870357860388084897_75646644077.jpg" alt="Post 3" loading="lazy">
+                        <img src="assets/neyframes_/neyframes__1774923667_3864660201928833777_75646644077.jpg" alt="Post 4" loading="lazy">
+                        <img src="assets/neyframes_/neyframes__1775602673_3870357883565793132_75646644077.jpg" alt="Post 5" loading="lazy">
+                        <img src="assets/neyframes_/neyframes__1774923667_3864660150817031052_75646644077.jpg" alt="Post 6" loading="lazy">
+                    </div>
+                </div>
+            </div>
+            <p class="reveal" style="margin-top:40px; font-family:var(--serif); font-size:1.6rem; color:var(--charcoal); font-weight:400;">Cada frame cuenta una historia que merece ser recordada</p>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="nosotros">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-label reveal">Sobre Nosotros</div>
+                    <h2 class="section-title reveal">Más que fotografía,<br>creamos <em>recuerdos</em></h2>
+                    <div class="section-divider reveal"></div>
+                    <p class="reveal">Somos Ney Frames, un estudio de artes visuales basado en Ecuador. Nos apasiona capturar la esencia de cada momento a través del lente, convirtiendo instantes efímeros en recuerdos eternos.</p>
+                    <p class="reveal">Desde bodas emotivas hasta fotografía gastronómica que despierta los sentidos, trabajamos con marcas y personas que buscan contar su historia de manera auténtica y visualmente impactante.</p>
+                    <div class="about-tags stagger">
+                        <span class="about-tag">Bodas</span>
+                        <span class="about-tag">Gastronomía</span>
+                        <span class="about-tag">Marcas</span>
+                        <span class="about-tag">Retratos</span>
+                        <span class="about-tag">Video</span>
+                    </div>
+                </div>
+                <div class="about-image reveal-right">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660192374190109_75646644077.jpg" alt="Ney Frames - Behind the scenes" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services-section" id="servicios">
+        <div class="section-container">
+            <div class="section-label reveal" style="color:var(--gold);">Servicios</div>
+            <h2 class="section-title reveal">Lo que hacemos</h2>
+            <div class="section-divider reveal"></div>
+            <div class="services-grid stagger">
+                <div class="service-card">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660116750890315_75646644077.jpg" alt="Bodas" loading="lazy">
+                    <div class="service-card-overlay">
+                        <div class="service-card-number">01</div>
+                        <h3 class="service-card-title">Bodas</h3>
+                        <p class="service-card-desc">Capturamos cada emoción, cada mirada, cada detalle de tu día más especial. Fotografía y video que reviven el momento una y otra vez.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="assets/neyframes_/neyframes__1758135957_3723836770296596652_75646644077.jpg" alt="Gastronomía" loading="lazy">
+                    <div class="service-card-overlay">
+                        <div class="service-card-number">02</div>
+                        <h3 class="service-card-title">Gastronomía</h3>
+                        <p class="service-card-desc">Fotografía de alimentos que despierta los sentidos. Hacemos que tu carta cobre vida y que cada plato cuente su propia historia.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="assets/neyframes_/neyframes__1775602673_3870357860388084897_75646644077.jpg" alt="Marcas" loading="lazy">
+                    <div class="service-card-overlay">
+                        <div class="service-card-number">03</div>
+                        <h3 class="service-card-title">Marcas</h3>
+                        <p class="service-card-desc">Retratos corporativos, cobertura de eventos y contenido visual que refuerza la identidad de tu marca y conecta con tu audiencia.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660201928833777_75646644077.jpg" alt="Personas" loading="lazy">
+                    <div class="service-card-overlay">
+                        <div class="service-card-number">04</div>
+                        <h3 class="service-card-title">Personas</h3>
+                        <p class="service-card-desc">Retratos que capturan personalidad y autenticidad. Sesiones individuales, de pareja o familiares que se convierten en arte.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <div class="stats-grid stagger">
+            <div class="stat-item">
+                <div class="stat-number"><span data-count="258" class="counter">0</span><span class="stat-suffix">+</span></div>
+                <div class="stat-desc">Seguidores</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number"><span data-count="12" class="counter">0</span></div>
+                <div class="stat-desc">Publicaciones</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number"><span data-count="4" class="counter">0</span></div>
+                <div class="stat-desc">Especialidades</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number"><span class="stat-suffix">EC</span></div>
+                <div class="stat-desc">Ecuador</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-container">
+            <div class="section-label reveal">Portfolio</div>
+            <h2 class="section-title reveal">Nuestro trabajo</h2>
+            <div class="section-divider reveal"></div>
+
+            <div class="portfolio-filters reveal">
+                <button class="filter-btn active" data-filter="all">Todo</button>
+                <button class="filter-btn" data-filter="bodas">Bodas</button>
+                <button class="filter-btn" data-filter="gastro">Gastronomía</button>
+                <button class="filter-btn" data-filter="marcas">Marcas</button>
+            </div>
+
+            <div class="portfolio-grid stagger">
+                <!-- Wedding -->
+                <div class="portfolio-item tall" data-category="bodas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660116750890315_75646644077.jpg" alt="Boda - Pareja" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Food -->
+                <div class="portfolio-item" data-category="gastro" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1758135957_3723836770296596652_75646644077.jpg" alt="Gastronomía" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Brand -->
+                <div class="portfolio-item" data-category="marcas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1775602673_3870357860388084897_75646644077.jpg" alt="Marca - Retrato" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Wedding -->
+                <div class="portfolio-item" data-category="bodas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660150817031052_75646644077.jpg" alt="Boda - Celebración" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Brand group -->
+                <div class="portfolio-item wide" data-category="marcas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1758323114_3725406757373012915_75646644077.jpg" alt="Marca - Equipo" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Wedding -->
+                <div class="portfolio-item" data-category="bodas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660192374190109_75646644077.jpg" alt="Boda - Detalle" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Brand -->
+                <div class="portfolio-item" data-category="marcas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1775602673_3870357883565793132_75646644077.jpg" alt="Marca - Retrato corporativo" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bride -->
+                <div class="portfolio-item tall" data-category="bodas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660201928833777_75646644077.jpg" alt="Novia" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- BTS -->
+                <div class="portfolio-item" data-category="gastro" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1758323114_3725406757364603054_75646644077.jpg" alt="Behind the scenes" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Brand -->
+                <div class="portfolio-item" data-category="marcas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1775602673_3870357867392554653_75646644077.jpg" alt="Marca - Retrato" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Wedding embrace -->
+                <div class="portfolio-item" data-category="bodas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1774923667_3864660182198789415_75646644077.jpg" alt="Boda - Abrazo" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <!-- Brand collage -->
+                <div class="portfolio-item" data-category="marcas" onclick="openLightbox(this)">
+                    <img src="assets/neyframes_/neyframes__1775602673_3870357878482273861_75646644077.jpg" alt="Marca - Collage" loading="lazy">
+                    <div class="portfolio-item-overlay">
+                        <div class="portfolio-item-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO REEL -->
+    <section class="video-section">
+        <div class="section-container">
+            <div class="section-label reveal" style="color:var(--gold);">Showreel</div>
+            <h2 class="section-title reveal" style="color:var(--white);">Nuestro trabajo en movimiento</h2>
+            <div class="section-divider reveal" style="margin:0 auto 0;"></div>
+            <div class="video-container reveal-scale">
+                <video controls preload="metadata" poster="assets/neyframes_/neyframes__1774923667_3864660116750890315_75646644077.jpg">
+                    <source src="assets/neyframes_/neyframes__1775689493_3871086322979593507_75646644077.mp4" type="video/mp4">
+                    Tu navegador no soporta video HTML5.
+                </video>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="contacto">
+        <div class="section-container">
+            <div class="section-label reveal">Contacto</div>
+            <h2 class="cta-title reveal">¿Tienes un momento<br>que <em>merece ser contado</em>?</h2>
+            <p class="cta-text reveal">Hablemos sobre tu proyecto. Ya sea una boda, un restaurante, tu marca o simplemente quieres capturar un momento especial.</p>
+            <div class="cta-buttons reveal">
+                <a href="https://www.instagram.com/neyframes_/" target="_blank" class="btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Escríbenos por Instagram
+                </a>
+                <a href="#portfolio" class="btn-secondary">Ver Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">Ney Frames</div>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/neyframes_/" target="_blank">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069z"/></svg>
+                    Instagram
+                </a>
+                <a href="#inicio">Inicio</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#portfolio">Portfolio</a>
+            </div>
+            <div class="footer-copy">
+                &copy; 2025 Ney Frames. Todos los derechos reservados. 📍 Ecuador
+            </div>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+        <img id="lightboxImg" src="" alt="Vista ampliada">
+    </div>
+
+    <script>
+    (function() {
+        // NAV
+        const nav = document.getElementById('nav');
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // SINGLE SCROLL HANDLER — nav + parallax
+        const heroEl = document.querySelector('.hero');
+        const heroBgImg = document.querySelector('.hero-bg img');
+        let heroHeight = heroEl ? heroEl.offsetHeight : 0;
+        let ticking = false;
+
+        window.addEventListener('resize', () => {
+            heroHeight = heroEl ? heroEl.offsetHeight : 0;
+        }, { passive: true });
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const scrollY = window.scrollY;
+                    // Nav
+                    nav.classList.toggle('scrolled', scrollY > 60);
+                    // Parallax — only while hero is visible
+                    if (heroBgImg && scrollY < heroHeight) {
+                        heroBgImg.style.transform = 'translateY(' + (scrollY * 0.2) + 'px)';
+                    }
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // REVEAL ANIMATIONS
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // STAGGER — apply delays via JS for any number of children
+        const staggerObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const children = entry.target.children;
+                    for (let i = 0; i < children.length; i++) {
+                        children[i].style.transitionDelay = (i * 80) + 'ms';
+                    }
+                    entry.target.classList.add('visible');
+                    staggerObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+        document.querySelectorAll('.stagger').forEach(el => staggerObserver.observe(el));
+
+        // COUNTER ANIMATION
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.getAttribute('data-count'));
+                    if (!target) return;
+                    const duration = 1200;
+                    const start = performance.now();
+                    function step(now) {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const ease = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+                        el.textContent = Math.floor(ease * target);
+                        if (progress < 1) requestAnimationFrame(step);
+                        else el.textContent = target;
+                    }
+                    requestAnimationFrame(step);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+        // PORTFOLIO FILTER
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const match = filter === 'all' || item.getAttribute('data-category') === filter;
+                    if (match) {
+                        item.style.display = '';
+                        // Force reflow before animating in
+                        void item.offsetHeight;
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        setTimeout(() => {
+                            if (!item.style.opacity || item.style.opacity === '0') {
+                                item.style.display = 'none';
+                            }
+                        }, 400);
+                    }
+                });
+            });
+        });
+
+        // LIGHTBOX
+        window.openLightbox = function(el) {
+            const img = el.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeLightbox = function(e) {
+            if (e.target === document.getElementById('lightbox') || e.target.closest('.lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.getElementById('lightbox').classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    })();
+    </script>
+</body>
+</html>
